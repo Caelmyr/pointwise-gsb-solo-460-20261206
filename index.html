@@ -3,7 +3,11 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lamp Fold</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <header><div><h1>Lamp Fold</h1><p>Layered transmission workbench</p></div><div class="filetools"><button id="save">Save shift</button><label class="button">Open shift<input id="open" type="file" accept=".json,application/json"></label></div></header>
-<section class="stage" aria-labelledby="rack-title"><div class="heading"><h2 id="rack-title">Mounted sheets</h2><output id="mount-status"></output></div>
+<section class="stage" aria-labelledby="plan-title"><div class="heading"><h2 id="plan-title">Work order · rehearsal only</h2><output id="plan-status"></output></div>
+<p class="note">Rehearsal compares orders against the standard pure-UV input (32768). It never moves a sheet, takes no exposure and makes no deliverable. Exact layer quantities are used, never the eight-bit PNG code.</p>
+<div class="table"><table><thead><tr><th>Order</th><th>Adjacent swaps from ABCDE</th><th>Green out</th><th>Red out</th><th>Hard lines</th><th>Symmetric lamp drift</th><th></th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+<p id="plan-advice" class="advice"></p></section>
+<section class="stage" aria-labelledby="rack-title" style="margin-top:14px"><div class="heading"><h2 id="rack-title">Mounted sheets</h2><output id="mount-status"></output></div>
 <ol id="order" aria-label="Sheets from source to detector"></ol><div id="latches" class="latches" aria-label="Exchange neighboring sheets"></div>
 <details><summary>Sheet calibration</summary><div class="table"><table><thead><tr><th>Sheet</th><th>UV pass</th><th>Green pass</th><th>Red pass</th><th>UV to green</th><th>UV to red</th></tr></thead><tbody id="materials"></tbody></table></div></details></section>
 <div class="layout"><section class="stage view" aria-labelledby="image-title"><div class="heading"><h2 id="image-title">Original plate</h2><output id="shot-status"></output></div>
@@ -12,4 +16,22 @@
 <div class="toolbar"><label>Exposure <select id="shots"></select></label><button id="png">PNG</button><button id="csv">Readings CSV</button></div></section>
 <section class="stage read"><div class="heading"><h2>Pixel reading</h2></div><div class="toolbar"><label>X <input id="x" type="number" value="0" min="0" max="11"></label><label>Y <input id="y" type="number" value="0" min="0" max="3"></label><button id="inspect">Read</button></div>
 <p id="pixel-status" aria-live="polite"></p><div class="table"><table><thead><tr><th>Layer</th><th>UV in → out</th><th>Pickup in → out</th></tr></thead><tbody id="pixel"></tbody></table></div></section></div>
+<section class="stage" aria-labelledby="deliverable-title" style="margin-top:14px"><div class="heading"><h2 id="deliverable-title">Finished deliverable</h2><output id="deliverable-status"></output></div>
+<p class="note">A deliverable is one mounting session: walk the real adjacent swaps to the adopted order, then expose green and red on that same mount. Swapping away and back starts another session; two exposures from different mounts can never be paired.</p>
+<div class="toolbar"><button class="primary" id="seal">Seal deliverable</button><label>Deliverable <select id="deliverables"></select></label><button id="export-deliverable">Export deliverable</button></div>
+<p id="seal-status" aria-live="polite"></p>
+<div class="table"><table><thead><tr><th>Deliverable</th><th>Mount</th><th>Order</th><th>Swap walk</th><th>Shots</th></tr></thead><tbody id="deliverable-rows"></tbody></table></div></section>
+<section class="stage" aria-labelledby="bench-title" style="margin-top:14px"><div class="heading"><h2 id="bench-title">Successor bench · two windows, one shared knob</h2><output id="bench-status"></output></div>
+<p class="note">Record this bench’s actual UV at gear 0 and gear 8 for each window as a fraction of the standard (e.g. 1/2). Gears 0–8 are integer steps and the bench mark between endpoints is linear. The two windows are judged separately and never averaged.</p>
+<div class="toolbar">
+<fieldset class="endpoints"><legend>Left window endpoints</legend><label>gear 0 <input id="l0" inputmode="decimal" placeholder="1/2"></label><label>gear 8 <input id="l8" inputmode="decimal" placeholder="3/2"></label></fieldset>
+<fieldset class="endpoints"><legend>Right window endpoints</legend><label>gear 0 <input id="r0" inputmode="decimal" placeholder="1/2"></label><label>gear 8 <input id="r8" inputmode="decimal" placeholder="3/2"></label></fieldset>
+<button id="apply-bench">Record endpoints</button>
+</div>
+<div class="toolbar"><button id="preset-1">Preset 1 · L and R 1/2→3/2</button><button id="preset-2">Preset 2 · L 1/4→5/4, R 3/4→7/4</button></div>
+<div class="table"><table><thead><tr><th>Window</th><th>Gears 0–8 factors</th><th>Legal gears</th><th>Blocked side</th></tr></thead><tbody id="bench-rows"></tbody></table></div>
+<p id="common-status" class="advice"></p>
+<div class="toolbar"><label>Lock gear <select id="gear"></select></label><button id="read-l">Expose &amp; read left window</button><button id="read-r">Expose &amp; read right window</button><button class="primary" id="sign">Sign</button></div>
+<p id="signature-status" aria-live="polite"></p>
+<div class="table"><table><thead><tr><th>Window</th><th>Gear</th><th>Factor</th><th>Incident UV</th><th>Green out</th><th>Red out</th><th>Verdict</th></tr></thead><tbody id="reading-rows"></tbody></table></div></section>
 <p id="messages" role="status"></p></main><script type="module" src="src/app.mjs"></script></body></html>

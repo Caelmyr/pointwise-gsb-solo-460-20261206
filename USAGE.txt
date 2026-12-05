@@ -9,3 +9,43 @@ Download the selected exposure as PNG or its exact readings as CSV. Save and
 open the shift file to recover the exchanges and exposures.
 
 Run the included tests with node --test.
+
+Work order and rehearsal
+------------------------
+The work-order table rehearses BACDE and BADCE against the standard pure-UV
+input (32768) using the exact three-band layer quantities, never the eight-bit
+PNG code. It shows the adjacent-swap count from ABCDE, the green and red
+outputs, whether both hard lines hold (green >= 4900, red <= 900), and the
+symmetric lamp drift the order tolerates. Rehearsal never moves a sheet, takes
+no exposure and makes no deliverable; it only compares.
+
+The visible lamp has no excitation band, so different orders can keep the same
+old visible photograph, and a UV green pickup can also match. The red pickup and
+the exact layer table are what trace the real mounted order back.
+
+Finishing a deliverable
+-----------------------
+Walk the real adjacent swaps to the adopted order, then expose green and red on
+that same mount and press Seal deliverable. Exposures taken on two different
+mounts can never be paired, and swapping away and back counts as another
+mounting session. The package keeps the real swap walk, the original order,
+both exposures and the exact per-layer trace, and can be exported on its own.
+It is saved and reopened inside the ordinary shift file.
+
+Successor bench, two windows, one knob
+--------------------------------------
+Open a sealed deliverable, then record this bench's actual UV at gear 0 and
+gear 8 for each window as a fraction of the standard (for example 1/2). Gears
+0-8 are integer steps and the bench mark between the endpoints is linear. The
+two windows are judged on their own readings and never averaged. The table
+shows each window's legal gears and, when no gear is shared, which hard line
+blocks which side. The two preset groups fill the endpoint readings directly;
+any other legal endpoint readings may be entered by hand.
+
+Only one shared gear can be locked, and only when both windows accept it. At
+the locked gear expose and read the left window and the right window for real,
+then Sign. A signature is pending while any endpoint or either real reading is
+missing. Changing the mount, the bench, the locked gear or the selected
+deliverable voids an old signature, and readings taken at an earlier gear must
+be retaken. The raw calibration, both real readings, the locked gear and the
+verdict are saved with the deliverable and reopen from the same shift file.
