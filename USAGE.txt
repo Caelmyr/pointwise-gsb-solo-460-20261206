@@ -1,0 +1,11 @@
+Lamp Fold
+
+From this directory start python3 -m http.server 8000 and open localhost:8000.
+The slots are shown in the order the light meets the sheets. Use a numbered
+exchange button to swap the two sheets on either side of that gap.
+Choose a lamp and press Expose. Use the exposure list to inspect an earlier
+mount without making a new exposure. Click the original plate to read a pixel.
+Download the selected exposure as PNG or its exact readings as CSV. Save and
+open the shift file to recover the exchanges and exposures.
+
+Run the included tests with node --test.

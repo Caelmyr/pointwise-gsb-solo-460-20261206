@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lamp Fold</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><div><h1>Lamp Fold</h1><p>Layered transmission workbench</p></div><div class="filetools"><button id="save">Save shift</button><label class="button">Open shift<input id="open" type="file" accept=".json,application/json"></label></div></header>
+<section class="stage" aria-labelledby="rack-title"><div class="heading"><h2 id="rack-title">Mounted sheets</h2><output id="mount-status"></output></div>
+<ol id="order" aria-label="Sheets from source to detector"></ol><div id="latches" class="latches" aria-label="Exchange neighboring sheets"></div>
+<details><summary>Sheet calibration</summary><div class="table"><table><thead><tr><th>Sheet</th><th>UV pass</th><th>Green pass</th><th>Red pass</th><th>UV to green</th><th>UV to red</th></tr></thead><tbody id="materials"></tbody></table></div></details></section>
+<div class="layout"><section class="stage view" aria-labelledby="image-title"><div class="heading"><h2 id="image-title">Original plate</h2><output id="shot-status"></output></div>
+<div class="toolbar"><label>Lamp <select id="lamp"><option value="visible">Visible lamp</option><option value="green">UV · green pickup</option><option value="red">UV · red pickup</option></select></label><button class="primary" id="expose">Expose</button></div>
+<div class="plate"><canvas id="image" width="12" height="4" aria-label="Native plate pixels"></canvas></div>
+<div class="toolbar"><label>Exposure <select id="shots"></select></label><button id="png">PNG</button><button id="csv">Readings CSV</button></div></section>
+<section class="stage read"><div class="heading"><h2>Pixel reading</h2></div><div class="toolbar"><label>X <input id="x" type="number" value="0" min="0" max="11"></label><label>Y <input id="y" type="number" value="0" min="0" max="3"></label><button id="inspect">Read</button></div>
+<p id="pixel-status" aria-live="polite"></p><div class="table"><table><thead><tr><th>Layer</th><th>UV in → out</th><th>Pickup in → out</th></tr></thead><tbody id="pixel"></tbody></table></div></section></div>
+<p id="messages" role="status"></p></main><script type="module" src="src/app.mjs"></script></body></html>
